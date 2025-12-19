@@ -1,6 +1,15 @@
+import type {
+    CoreAssistantMessage,
+    CoreToolMessage,
+    UIMessage,
+    UIMessagePart,
+} from 'ai';
 import { twMerge } from 'tailwind-merge';
 import { type ClassValue, clsx } from 'clsx';
+import { DBMessage } from '@/lib/db/schema'
+import { formatISO } from 'date-fns';
 
+import type { ChatMessage, ChatTools, CustomUIDataTypes } from './types';
 
 export function cn(...inputs: ClassValue[]) {
     return twMerge(clsx(inputs));
@@ -12,4 +21,15 @@ export function generateUUID(): string {
         const v = c === 'x' ? r : (r & 0x3) | 0x8;
         return v.toString(16);
     });
+}
+
+export function convertToUIMessages(messages: DBMessage[]): ChatMessage[] {
+    return messages.map((message) => ({
+        id: message.id,
+        role: message.role as 'user' | 'assistant' | 'system',
+        parts: message.parts as UIMessagePart<CustomUIDataTypes, ChatTools>[],
+        metadata: {
+            createdAt: formatISO(message.createdAt),
+        },
+    }));
 }

@@ -10,7 +10,12 @@ export const messageMetadataSchema = z.object({
 export type MessageMetadata = z.infer<typeof messageMetadataSchema>;
 
 
-
+export type ChatTools = {
+    // getWeather: weatherTool;
+    // createDocument: createDocumentTool;
+    // updateDocument: updateDocumentTool;
+    // requestSuggestions: requestSuggestionsTool;
+};
 
 
 export type CustomUIDataTypes = {
@@ -32,3 +37,6 @@ export type ChatMessage = UIMessage<
     MessageMetadata,
     CustomUIDataTypes
 >;
+
+
+export type VisibilityType = "private" | "public";

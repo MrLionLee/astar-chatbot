@@ -75,7 +75,6 @@ export const Message = ({
 
             {message.parts?.map((part, index) => {
               const { type } = part;
-              console.info('type is', type);
               const key = `message-${message.id}-part-${index}`;
 
               // if (type === 'reasoning') {
